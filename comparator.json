@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green72.no_three_in_line_le"
+  ],
+  "enable_nanoda": false
+}
