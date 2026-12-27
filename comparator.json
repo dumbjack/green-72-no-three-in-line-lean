@@ -4,5 +4,10 @@
   "theorem_names": [
     "Green72.no_three_in_line_le"
   ],
-  "enable_nanoda": false
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
