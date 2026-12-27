@@ -1,27 +1,93 @@
-schema_version: "0.4"
-title: "No-Three-in-Line Problem for N ≤ 60 (Green's Open Problem 72)"
-description: >
-  Lean 4 formalization by Gemini Neon of Green72.no_three_in_line_le
-  from google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/72.lean):
-  for every 3 ≤ N ≤ 60, the N × N grid contains 2N points with no three collinear
-  (Attaining the pigeonhole upper bound 2N). Verified in the pure Lean 4 kernel
-  (zero native_decide, 3 standard axioms) via an O(N^2 log N) angular-order merge-sort
-  certificate over 58 explicit configurations from Achim Flammenkamp's No-Three-in-Line database.
-authors:
-  - name: "Hong Haomiao (洪浩淼)"
-    github: "dumbjack"
-    email: "281856524+dumbjack@users.noreply.github.com"
-  - name: "Gemini Neon"
-    role: "AI formalization"
-source:
-  repository: "https://github.com/google-deepmind/formal-conjectures"
-  file: "FormalConjectures/GreensOpenProblems/72.lean"
-  theorems:
-    - "Green72.no_three_in_line_le"
-references:
-  - "H. E. Dudeney, Amusements in Mathematics (1917), Problem 317."
-  - "B. Green, 100 Open Problems, Problem 72."
-  - "A. Flammenkamp, The No-Three-in-Line Problem database (including solutions up to N = 60 by A. Flammenkamp, T. Prellberg, M. Riley, et al., 1992-2026), https://wwwhomes.uni-bielefeld.de/achim/no3in/."
-lean_version: "leanprover/lean4:v4.36.0"
-mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-license: "Apache-2.0"
+version: v0.4
+project:
+  name: No-Three-in-Line Problem for N ≤ 60 (Green's Open Problem 72)
+  description: 'Lean 4 formalization by Gemini Neon of Green72.no_three_in_line_le
+    from google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/72.lean):
+    for every 3 ≤ N ≤ 60, the N × N grid contains 2N points with no three collinear
+    (Attaining the pigeonhole upper bound 2N). Verified in the pure Lean 4 kernel
+    (zero native_decide, 3 standard axioms) via an O(N^2 log N) angular-order merge-sort
+    certificate over 58 explicit configurations from Achim Flammenkamp''s No-Three-in-Line
+    database.'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05B25
+  - 52C10
+sources:
+- title: Amusements in Mathematics (Problem 317)
+  authors:
+  - Henry Ernest Dudeney
+  location: Thomas Nelson and Sons (1917)
+  type: book
+  relationship: background
+  note: H. E. Dudeney, Amusements in Mathematics (1917), Problem 317.
+- title: 100 Open Problems (Problem 72)
+  authors:
+  - Ben Green
+  location: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
+  type: other
+  relationship: background
+  note: B. Green, 100 Open Problems, Problem 72.
+- title: The No-Three-in-Line Problem database
+  authors:
+  - Achim Flammenkamp
+  location: https://wwwhomes.uni-bielefeld.de/achim/no3in/
+  type: other
+  relationship: formalizes
+  note: A. Flammenkamp, The No-Three-in-Line Problem database (including solutions
+    up to N = 60 by A. Flammenkamp, T. Prellberg, M. Riley, et al., 1992-2026), https://wwwhomes.uni-bielefeld.de/achim/no3in/.
+- title: google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/72.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/72.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement(s): Green72.no_three_in_line_le.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/72.lean
+  relationship: adapts
+  note: Adapted the statement(s) of Green72.no_three_in_line_le for the standalone
+    challenge.
+status:
+  scope: 'Lean 4 formalization by Gemini Neon of Green72.no_three_in_line_le from
+    google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/72.lean):
+    for every 3 ≤ N ≤ 60, the N × N grid contains 2N points with no three collinear
+    (Attaining the pigeonhole upper bound 2N). Verified in the pure Lean 4 kernel
+    (zero native_decide, 3 standard axioms) via an O(N^2 log N) angular-order merge-sort
+    certificate over 58 explicit configurations from Achim Flammenkamp''s No-Three-in-Line
+    database.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Green72
+  statements:
+  - name: no_three_in_line_le
+    status: exact
+    note: Target declaration checked against FormalConjectures/GreensOpenProblems/72.lean.
